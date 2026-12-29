@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "metal-stirrup",
+  "title": "Metal stirrup",
+  "description": "An adjustable forged stirrup for Blender, with an oval footplate and an eye for the strap.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/metal-stirrup",
+  "tags": [
+    "horse",
+    "iron",
+    "metalwork",
+    "saddlery",
+    "stirrup"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "build": {
+      "StoryUniverseStudio/metal-bar": "1.0.2",
+      "StoryUniverseStudio/metal-sheet": "1.2.2"
+    }
+  }
+}
