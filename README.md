@@ -12,6 +12,14 @@ An adjustable forged stirrup for Blender, with an oval footplate and an eye for 
 
 ## Quick start
 
+The adjustable file links to [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) and [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet). This gets everything, at the right versions:
+
+```
+git clone https://github.com/StoryUniverseStudio/asset-format
+git clone https://github.com/StoryUniverseStudio/metal-stirrup
+python3 asset-format/asset_tool.py fetch metal-stirrup
+```
+
 1. **For an adjustable one,** open `Metal stirrup.blend`, or append the **Metal stirrup** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
 2. **For a ready-made one,** append it from the Hero, Standard or Background file.
 3. Replace the placeholder material. The pictures here show [Forged iron](https://github.com/StoryUniverseStudio/forged-iron).
@@ -71,7 +79,7 @@ By the late 1700s, stirrups had [straighter sides and oval footplates](https://a
 
 ## Rebuilding it
 
-The scripts that make these files are in `source`. They need [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) and [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet) in folders beside this one, which `python3 asset-format/asset_tool.py fetch metal-stirrup --build` gets. The finished files don't. From this folder, run:
+The scripts that make these files are in `source`. They need [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) and [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet) in folders beside this one, which `python3 asset-format/asset_tool.py fetch metal-stirrup --build` gets. So does the adjustable file, but the ready-made ones don't. From this folder, run:
 
 ```
 blender -b --factory-startup --python-exit-code 1 -P source/build.py
@@ -105,4 +113,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** the adjustable file links to its parts instead of holding copies, so it needs their folders beside it. The shapes and settings are the same
 - **1.0.0:** first version

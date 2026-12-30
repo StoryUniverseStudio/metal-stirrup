@@ -1,28 +1,174 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
   "schema": 1,
   "name": "metal-stirrup",
   "title": "Metal stirrup",
   "description": "An adjustable forged stirrup for Blender, with an oval footplate and an eye for the strap.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-stirrup",
-  "tags": [
-    "horse",
-    "iron",
-    "metalwork",
-    "saddlery",
-    "stirrup"
-  ],
+  "tags": ["horse", "iron", "metalwork", "saddlery", "stirrup"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
+  "blender": {"tested": "5.3"},
   "dependencies": {
-    "build": {
-      "StoryUniverseStudio/metal-bar": "1.0.2",
-      "StoryUniverseStudio/metal-sheet": "1.2.2"
-    }
+    "open": {"StoryUniverseStudio/metal-bar": "1.0.2", "StoryUniverseStudio/metal-sheet": "1.2.2"},
+    "build": {"StoryUniverseStudio/metal-bar": "1.0.2", "StoryUniverseStudio/metal-sheet": "1.2.2"}
+  },
+  "interface": {
+    "offers": [
+      {
+        "name": "Metal stirrup",
+        "kind": "node_group",
+        "file": "Metal stirrup.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.118,
+            "min": 0.03,
+            "max": 1.0,
+            "description": "Inside, between the arms"
+          },
+          {
+            "name": "Height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.125,
+            "min": 0.03,
+            "max": 1.0,
+            "description": "From the footplate to the top of the arch"
+          },
+          {
+            "name": "Bar width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0085,
+            "min": 0.002,
+            "max": 0.1,
+            "description": "Thickness of the arms"
+          },
+          {
+            "name": "Shoulder",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.85,
+            "min": 0.2,
+            "max": 1.0,
+            "description": "1 is a round arch, less gives straighter sides and a squarer top"
+          },
+          {
+            "name": "Arm spread",
+            "type": "number",
+            "unit": "factor",
+            "default": 1.1,
+            "min": 0.0,
+            "max": 3.0,
+            "description": "How much wider the arms get towards the footplate"
+          },
+          {"name": "Plate width", "type": "number", "unit": "m", "default": 0.052, "min": 0.01, "max": 0.5, "description": "Front to back"},
+          {"name": "Plate thickness", "type": "number", "unit": "m", "default": 0.0045, "min": 0.001, "max": 0.03},
+          {
+            "name": "Plate opening",
+            "type": "number",
+            "unit": "m",
+            "default": 0.014,
+            "min": 0.0,
+            "max": 0.3,
+            "description": "Width of the slot in the middle"
+          },
+          {
+            "name": "Strap width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.03,
+            "min": 0.005,
+            "max": 0.3,
+            "description": "The widest strap that fits"
+          },
+          {"name": "Eye height", "type": "number", "unit": "m", "default": 0.012, "min": 0.003, "max": 0.1},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different one for each number"},
+          {
+            "name": "Unevenness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Slightly wavy, from being forged by hand"
+          },
+          {
+            "name": "Hammer marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Shallow, overlapping dents"
+          },
+          {
+            "name": "Edge wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Rubbed, softened edges"
+          },
+          {
+            "name": "Pitting",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Small rust pits. Hero only"
+          }
+        ],
+        "slots": ["Metal"],
+        "attributes": ["UVMap", "cavity", "wear"]
+      },
+      {"name": "Metal stirrup", "kind": "object", "file": "Metal stirrup.blend"}
+    ],
+    "ready_made": [
+      {
+        "file": "Metal stirrup - Hero.blend",
+        "level": "Hero",
+        "items": [
+          {"name": "Small stirrup 95", "size": [0.117, 0.0423, 0.131]},
+          {"name": "Solid stirrup 125", "size": [0.15, 0.0599, 0.1534]},
+          {"name": "Square stirrup 118", "size": [0.143, 0.0519, 0.1535]},
+          {"name": "Stirrup 118", "size": [0.143, 0.0521, 0.1534]}
+        ]
+      },
+      {
+        "file": "Metal stirrup - Standard.blend",
+        "level": "Standard",
+        "items": [
+          {"name": "Small stirrup 95", "size": [0.117, 0.0423, 0.1309]},
+          {"name": "Solid stirrup 125", "size": [0.15, 0.0599, 0.1533]},
+          {"name": "Square stirrup 118", "size": [0.143, 0.0519, 0.1533]},
+          {"name": "Stirrup 118", "size": [0.143, 0.0521, 0.1533]}
+        ]
+      },
+      {
+        "file": "Metal stirrup - Background.blend",
+        "level": "Background",
+        "items": [
+          {"name": "Small stirrup 95", "size": [0.117, 0.0418, 0.1309]},
+          {"name": "Solid stirrup 125", "size": [0.15, 0.0597, 0.1533]},
+          {"name": "Square stirrup 118", "size": [0.143, 0.0517, 0.1533]},
+          {"name": "Stirrup 118", "size": [0.143, 0.0517, 0.1533]}
+        ]
+      }
+    ]
   }
 }
