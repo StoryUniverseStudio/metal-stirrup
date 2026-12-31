@@ -21,7 +21,7 @@ python3 asset-format/asset_tool.py fetch metal-stirrup
 ```
 
 1. **For an adjustable one,** open `Metal stirrup.blend`, or append the **Metal stirrup** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Replace the placeholder material. The pictures here show [Forged iron](https://github.com/StoryUniverseStudio/forged-iron).
 
 Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -44,8 +44,13 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Metal | The material |
 | Detail | Hero, Standard or Background |
 
+## Common sizes
 
-## Ready-made pieces
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "stirrup-118:Hero"
+```
 
 | Piece | Size | For |
 |---|---|---|
@@ -54,17 +59,17 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Solid stirrup 125 | 125 mm inside | A footplate with no slot |
 | Small stirrup 95 | 95 mm inside | Smaller riders |
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Detail levels
 
 ![Hero, Standard and Background versions](images/detail-levels.jpg)
 
-| Level | File | Faces on Stirrup 118 |
-|---|---|---|
-| Hero | `Metal stirrup - Hero.blend` | 39,676 |
-| Standard | `Metal stirrup - Standard.blend` | 6,140 |
-| Background | `Metal stirrup - Background.blend` | 186 |
+| Level | Faces on Stirrup 118 |
+||---|---|
+| Hero | 39,676 |
+| Standard | 6,140 |
+| Background | 186 |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
@@ -77,15 +82,11 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 
 By the late 1700s, stirrups had [straighter sides and oval footplates](https://apps.jefpat.maryland.gov/diagnostic/EquestrianArtifacts/Stirrups.aspx), and were made of iron or brass. This isn't a copy of a particular one, and its size is an estimate.
 
-## Rebuilding it
+## Changing the design
 
-The scripts that make these files are in `source`. They need [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) and [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet) in folders beside this one, which `python3 asset-format/asset_tool.py fetch metal-stirrup --build` gets. So does the adjustable file, but the ready-made ones don't. From this folder, run:
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
-
-Notes for AI agents are in [AGENTS.md](AGENTS.md). The version, and exact versions of what it's built from, are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
+Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
 ## Textures
 
@@ -113,5 +114,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.1.0:** the adjustable file links to its parts instead of holding copies, so it needs their folders beside it. The shapes and settings are the same
 - **1.0.0:** first version

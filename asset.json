@@ -1,20 +1,38 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "metal-stirrup",
   "title": "Metal stirrup",
   "description": "An adjustable forged stirrup for Blender, with an oval footplate and an eye for the strap.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-stirrup",
   "tags": ["horse", "iron", "metalwork", "saddlery", "stirrup"],
   "thumbnail": "images/thumbnail.jpg",
   "blender": {"tested": "5.3"},
-  "dependencies": {
-    "open": {"StoryUniverseStudio/metal-bar": "1.0.2", "StoryUniverseStudio/metal-sheet": "1.2.2"},
-    "build": {"StoryUniverseStudio/metal-bar": "1.0.2", "StoryUniverseStudio/metal-sheet": "1.2.2"}
-  },
+  "dependencies": {"open": {"StoryUniverseStudio/metal-bar": "1.1.0", "StoryUniverseStudio/metal-sheet": "1.3.0"}},
+  "presets": [
+    {"id": "stirrup-118", "name": "Stirrup 118", "offer": {"kind": "node_group", "name": "Metal stirrup"}, "settings": {"Seed": 1}},
+    {
+      "id": "square-stirrup-118",
+      "name": "Square stirrup 118",
+      "offer": {"kind": "node_group", "name": "Metal stirrup"},
+      "settings": {"Seed": 2, "Shoulder": 0.45}
+    },
+    {
+      "id": "solid-stirrup-125",
+      "name": "Solid stirrup 125",
+      "offer": {"kind": "node_group", "name": "Metal stirrup"},
+      "settings": {"Seed": 3, "Width": 0.125, "Plate opening": 0.0, "Plate width": 0.06}
+    },
+    {
+      "id": "small-stirrup-95",
+      "name": "Small stirrup 95",
+      "offer": {"kind": "node_group", "name": "Metal stirrup"},
+      "settings": {"Seed": 4, "Width": 0.095, "Height": 0.105, "Bar width": 0.007, "Plate width": 0.042, "Strap width": 0.022}
+    }
+  ],
   "interface": {
     "offers": [
       {
@@ -137,38 +155,6 @@
         "attributes": ["UVMap", "cavity", "wear"]
       },
       {"name": "Metal stirrup", "kind": "object", "file": "Metal stirrup.blend"}
-    ],
-    "ready_made": [
-      {
-        "file": "Metal stirrup - Hero.blend",
-        "level": "Hero",
-        "items": [
-          {"name": "Small stirrup 95", "size": [0.117, 0.0423, 0.131]},
-          {"name": "Solid stirrup 125", "size": [0.15, 0.0599, 0.1534]},
-          {"name": "Square stirrup 118", "size": [0.143, 0.0519, 0.1535]},
-          {"name": "Stirrup 118", "size": [0.143, 0.0521, 0.1534]}
-        ]
-      },
-      {
-        "file": "Metal stirrup - Standard.blend",
-        "level": "Standard",
-        "items": [
-          {"name": "Small stirrup 95", "size": [0.117, 0.0423, 0.1309]},
-          {"name": "Solid stirrup 125", "size": [0.15, 0.0599, 0.1533]},
-          {"name": "Square stirrup 118", "size": [0.143, 0.0519, 0.1533]},
-          {"name": "Stirrup 118", "size": [0.143, 0.0521, 0.1533]}
-        ]
-      },
-      {
-        "file": "Metal stirrup - Background.blend",
-        "level": "Background",
-        "items": [
-          {"name": "Small stirrup 95", "size": [0.117, 0.0418, 0.1309]},
-          {"name": "Solid stirrup 125", "size": [0.15, 0.0597, 0.1533]},
-          {"name": "Square stirrup 118", "size": [0.143, 0.0517, 0.1533]},
-          {"name": "Stirrup 118", "size": [0.143, 0.0517, 0.1533]}
-        ]
-      }
     ]
   }
 }
